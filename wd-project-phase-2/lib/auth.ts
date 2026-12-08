@@ -1,3 +1,13 @@
+/*
+ * Name: Roselle Blanco
+ * Date: December 7, 2026
+ * Description:
+ * This file contains reusable functions for checking user authentication and authorization.
+ * It receives the current Supabase session and profile information as input.
+ * The functions process the authenticated user's account and retrieve their assigned role.
+ * The role is used to determine whether the user has regular or administrator permissions.
+ * The output includes the current user, their role, and whether they are an administrator.
+ */
 import { createClient } from "./supabase/client";
 
 export async function getCurrentUser() {
