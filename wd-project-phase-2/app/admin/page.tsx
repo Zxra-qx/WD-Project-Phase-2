@@ -1,3 +1,13 @@
+/*
+ * Name: Roselle Blanco
+ * Date: December 7, 2026
+ * Description:
+ * This page provides a protected area intended only for administrator accounts.
+ * It checks the currently authenticated Supabase user and retrieves their role from the profiles table.
+ * Users who are not logged in are redirected to the login page before accessing administrator content.
+ * Authenticated users without the administrator role are redirected back to the home page.
+ * The output is an administrator page that is displayed only when the account has the correct access level.
+ */
 "use client";
 
 import {
