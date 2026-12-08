@@ -1,3 +1,13 @@
+/*
+ * Name: Roselle Blanco
+ * Date: December 7, 2026
+ * Description:
+ * This page allows new customers to create an account for the electronics store.
+ * It accepts the user's full name, email address, and password through a registration form.
+ * The information is processed using Supabase Authentication to create a new user account.
+ * The user's name is also stored as metadata so a profile can be created in the database.
+ * The output is either a successful account creation message or an authentication error message.
+ */
 "use client";
 
 import {
