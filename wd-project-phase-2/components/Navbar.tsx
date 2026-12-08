@@ -13,6 +13,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import AuthButtons from "./AuthButtons";
 
 export default function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
@@ -31,13 +32,7 @@ export default function Navbar() {
                         Home
                     </Link>
 
-                    <Link href="/login" className="hover:text-cyan-600">
-                        Login
-                    </Link>
-
-                    <Link href="/signup" className="hover:text-cyan-600">
-                        Sign Up
-                    </Link>
+                    <AuthButtons />
 
                     <Link
                         href="/cart"
@@ -65,13 +60,7 @@ export default function Navbar() {
                         Home
                     </Link>
 
-                    <Link href="/login" onClick={() => setMenuOpen(false)}>
-                        Login
-                    </Link>
-
-                    <Link href="/signup" onClick={() => setMenuOpen(false)}>
-                        Sign Up
-                    </Link>
+                     <AuthButtons />
 
                     <Link href="/cart" onClick={() => setMenuOpen(false)}>
                         Cart
