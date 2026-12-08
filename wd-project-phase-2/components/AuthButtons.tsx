@@ -1,3 +1,13 @@
+/*
+ * Name: Roselle Blanco
+ * Date: December 7, 2026
+ * Description:
+ * This component manages the authentication buttons displayed in the navigation bar.
+ * It checks Supabase to determine whether a user is currently logged into the application.
+ * Based on the authentication state, it displays either Login and Sign Up links or a Logout button.
+ * It listens for authentication changes so the navigation updates when a user logs in or out.
+ * The output is a responsive authentication section that reflects the user's current session.
+ */
 "use client";
 
 import Link from "next/link";
