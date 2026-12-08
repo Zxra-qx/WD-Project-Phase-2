@@ -1,0 +1,32 @@
+/*
+ * Name: Zara Qadri
+ * Date: December 7, 2026
+ * Description:
+ * This stylesheet defines the global application styles.
+ * It imports the Tailwind CSS framework.
+ * It establishes the background and text colours.
+ * It applies consistent typography across the application.
+ * The output is a consistent website appearance.
+ */
+
+@import "tailwindcss";
+
+body {
+    background: #ffffff;
+    color: #262626;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+input,
+select,
+textarea {
+    outline-color: #0891b2;
+}
