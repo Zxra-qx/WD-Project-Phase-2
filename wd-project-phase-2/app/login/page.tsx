@@ -1,3 +1,13 @@
+/*
+ * Name: Roselle Blanco
+ * Date: December 7, 2026
+ * Description:
+ * This page allows registered users to log into the electronics store.
+ * It accepts an email address and password through the login form.
+ * Supabase Authentication processes the credentials and verifies whether they are valid.
+ * Successful users are authenticated and redirected back to the main application.
+ * The output is either an authenticated session or an error message for invalid credentials.
+ */
 "use client";
 
 import {
