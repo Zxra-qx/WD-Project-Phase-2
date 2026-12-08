@@ -1,11 +1,12 @@
 /*
- * Name: Zara Qadri
- * Date: December 7, 2026
+ * Original Author: Zara Qadri
+ * Backend Integration: Nathan Foran
+ * Date: December 8, 2026
  * Description:
  * This page displays the simulated checkout form.
  * It accepts customer contact and address information.
  * It validates the required fields and displays the order subtotal.
- * It processes a temporary demonstration order without real payment.
+ * It submits orders through the orders API without collecting payment.
  * The output is navigation to the order confirmation page.
  */
 
@@ -30,7 +31,7 @@ export default function CheckoutPage() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
-    // Process the simulated checkout
+    // Submit the order through the orders API
     async function handleCheckout(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
 
@@ -55,18 +56,35 @@ export default function CheckoutPage() {
         setLoading(true);
 
         try {
-            // TODO: Connect to Person 3's order creation API.
-            // This delay temporarily simulates order processing.
-            await new Promise((resolve) =>
-                setTimeout(resolve, 500)
-            );
+            const response = await fetch("/api/orders", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    items: cart.map((item) => ({
+                        product_id: item.id,
+                        quantity: item.quantity,
+                    })),
+                }),
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    result.error || "Unable to place your order."
+                );
+            }
 
             clearCart();
             router.push("/confirmation");
 
-        } catch {
+        } catch (error) {
             setError(
-                "Unable to place your order. Please try again."
+                error instanceof Error
+                    ? error.message
+                    : "Unable to place your order. Please try again."
             );
         } finally {
             setLoading(false);

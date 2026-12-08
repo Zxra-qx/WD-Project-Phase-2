@@ -26,8 +26,8 @@ interface CartItem extends Product {
 interface CartContextType {
     cart: CartItem[];
     addToCart: (product: Product) => void;
-    removeFromCart: (id: number) => void;
-    updateQuantity: (id: number, quantity: number) => void;
+    removeFromCart: (id: string | number) => void;
+    updateQuantity: (id: string | number, quantity: number) => void;
     clearCart: () => void;
     subtotal: number;
     totalItems: number;
@@ -69,14 +69,14 @@ export function CartProvider({
     }
 
     // Remove a product
-    function removeFromCart(id: number) {
+    function removeFromCart(id: string | number) {
         setCart((previousCart) =>
             previousCart.filter((item) => item.id !== id)
         );
     }
 
     // Update product quantity
-    function updateQuantity(id: number, quantity: number) {
+    function updateQuantity(id: string | number, quantity: number) {
         if (!Number.isInteger(quantity) || quantity < 1) return;
 
         setCart((previousCart) =>

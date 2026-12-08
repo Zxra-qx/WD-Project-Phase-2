@@ -1,21 +1,26 @@
-/*
- * Name: Zara Qadri
- * Date: December 7, 2026
+﻿/*
+ * Original Author: Zara Qadri
+ * Backend Integration: Nathan Foran
+ * Date: December 8, 2026
  * Description:
  * This page displays the electronics product catalogue.
+ * It retrieves product information through the products API.
  * It accepts search terms and category selections from users.
- * It uses React state to manage the selected filters.
  * It filters products based on the user's selections.
  * The output is a responsive and searchable product catalogue.
  */
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ProductCard from "@/components/ProductCard";
-import { products } from "@/lib/products";
+import { getProducts } from "@/lib/product-api";
+import { Product } from "@/types/products";
 
 export default function ProductsPage() {
+    const [products, setProducts] = useState<Product[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
     const [search, setSearch] = useState("");
     const [category, setCategory] = useState("All Products");
 
@@ -26,6 +31,22 @@ export default function ProductsPage() {
         "Audio",
         "Monitors",
     ];
+
+    // Retrieve products from the API
+    useEffect(() => {
+        async function loadProducts() {
+            try {
+                const data = await getProducts();
+                setProducts(data);
+            } catch {
+                setError("Unable to load products.");
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        loadProducts();
+    }, []);
 
     // Filter products by search term and category
     const filteredProducts = products.filter((product) => {
@@ -87,24 +108,36 @@ export default function ProductsPage() {
                     />
                 </div>
 
-                <p className="mb-4 text-sm text-gray-500">
-                    {filteredProducts.length} products found
-                </p>
-
-                {/* Display matching products */}
-                {filteredProducts.length > 0 ? (
-                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
-                        {filteredProducts.map((product) => (
-                            <ProductCard
-                                key={product.id}
-                                product={product}
-                            />
-                        ))}
-                    </div>
-                ) : (
-                    <p className="border border-gray-200 p-6 text-gray-500">
-                        No products found.
+                {loading ? (
+                    <p className="text-gray-500">
+                        Loading products...
                     </p>
+                ) : error ? (
+                    <p className="text-red-600">
+                        {error}
+                    </p>
+                ) : (
+                    <>
+                        <p className="mb-4 text-sm text-gray-500">
+                            {filteredProducts.length} products found
+                        </p>
+
+                        {/* Display matching products */}
+                        {filteredProducts.length > 0 ? (
+                            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                                {filteredProducts.map((product) => (
+                                    <ProductCard
+                                        key={product.id}
+                                        product={product}
+                                    />
+                                ))}
+                            </div>
+                        ) : (
+                            <p className="border border-gray-200 p-6 text-gray-500">
+                                No products found.
+                            </p>
+                        )}
+                    </>
                 )}
             </section>
         </div>
